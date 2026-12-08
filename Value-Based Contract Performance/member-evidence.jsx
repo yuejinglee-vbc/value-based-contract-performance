@@ -78,7 +78,7 @@ const OUTREACH_POOL = [
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dayLabel = (daysAgo) => {
-  const d = new Date(2026, 7, 27); d.setDate(d.getDate() - daysAgo);
+  const d = new Date(2025, 4, 27); d.setDate(d.getDate() - daysAgo);   // data through May 2025
   return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
 };
 
@@ -193,7 +193,7 @@ window.getMemberEvidence = (c, lever, m) => {
     version: 'v2.4',
     kind: 'Gradient-boosted trees, isotonic-calibrated',
     trained: '24 months of paid claims + eligibility + SDOH screening (n = 418,220)',
-    refreshed: 'Refreshed monthly · last run Aug 3, 2026',
+    refreshed: 'Refreshed monthly · last run May 5, 2025',
     outcome: isED ? '≥1 avoidable ED visit in the next 6 months' : '≥1 avoidable episode in the next 6 months',
     auc: 0.78, threshold: 65,
     ci: [Math.max(1, target - 7), Math.min(99, target + 7)],
@@ -225,4 +225,6 @@ window.getMemberEvidence = (c, lever, m) => {
 };
 
 window.ED_CLASS = ED_CLASS;
+window.ED_DX = ED_DX;
+window.SDOH_CATALOG = SDOH_CATALOG;
 window.CRITERION_DEFS = CRITERION_DEFS;

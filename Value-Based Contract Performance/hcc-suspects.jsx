@@ -7,7 +7,7 @@ const HS_FN = ['James','Maria','Robert','Linda','Michael','Patricia','David','Je
 const HS_LN = ['Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis','Rodriguez','Martinez','Hernandez','Lopez','Gonzalez','Wilson','Anderson','Thomas','Taylor','Moore','Jackson','Martin','Lee','Perez','Thompson','White','Harris','Clark','Lewis','Walker','Hall','Allen'];
 const HS_PRACTICE = ['Riverside Medical Group','Summit Internal Medicine','Coastal Care Network','Greenfield Primary Care','Bayside Family Health','Highland Health Partners','North Bay Medical Associates','Westgate Family Practice'];
 const HS_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const hsDate = (daysAgo) => { const d = new Date(2026, 7, 27); d.setDate(d.getDate() - daysAgo); return HS_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); };
+const hsDate = (daysAgo) => { const d = new Date(2025, 4, 27); d.setDate(d.getDate() - daysAgo); return HS_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); };
 
 // Per-HCC evidence templates: the concrete finding a coder would review.
 const HS_EVIDENCE = {
@@ -16,12 +16,12 @@ const HS_EVIDENCE = {
     { src:'Rx',   make:s => ({ what:'Insulin glargine', val:(s%3?'100 U/mL, 90-day fill':'Basal-bolus regimen'), note:'Continuous fills ≥90 days; PDC ' + (72 + s%22) + '%.' }) },
     { src:'Lab',  make:s => ({ what:'Urine albumin/creatinine', val:(120 + s%400) + ' mg/g', note:'Albuminuria documents diabetic nephropathy — supports E11.22 rather than E11.9.' }) },
   ]},
-  'HCC 85': { icd:'I50.32 / I50.42', priorIcd:'I50.9 coded PY2025', items:[
+  'HCC 85': { icd:'I50.32 / I50.42', priorIcd:'I50.9 coded PY2024', items:[
     { src:'Echo', make:s => ({ what:'LVEF on TTE', val:(26 + s%13) + '%', note:'Reduced ejection fraction documented in cardiology report; no matching CY dx on any claim.' }) },
     { src:'Rx',   make:s => ({ what:'Furosemide + ACE/ARB', val:'40 mg daily + lisinopril', note:'Loop diuretic with neurohormonal blockade is the guideline HF regimen.' }) },
     { src:'Lab',  make:s => ({ what:'NT-proBNP', val:(1200 + s%2600) + ' pg/mL', note:'Elevated well above age-adjusted HF cut-point.' }) },
   ]},
-  'HCC 111': { icd:'J44.9', priorIcd:'J44.1 coded PY2025', items:[
+  'HCC 111': { icd:'J44.9', priorIcd:'J44.1 coded PY2024', items:[
     { src:'Spiro', make:s => ({ what:'FEV1/FVC ratio', val:'0.' + (52 + s%16), note:'Post-bronchodilator ratio <0.70 confirms fixed obstruction.' }) },
     { src:'Rx',    make:s => ({ what:'LABA/LAMA inhaler', val:'Umeclidinium-vilanterol, 3 fills', note:'Maintenance dual therapy indicates persistent COPD, not asthma.' }) },
   ]},
@@ -29,7 +29,7 @@ const HS_EVIDENCE = {
     { src:'Imaging', make:s => ({ what:'Carotid duplex US', val:(55 + s%35) + '% stenosis, right ICA', note:'Vascular lab report on file; no vascular dx coded in CY.' }) },
     { src:'Rx',      make:s => ({ what:'Statin + clopidogrel', val:'Atorvastatin 40 mg + clopidogrel 75 mg', note:'Secondary-prevention regimen consistent with atherosclerotic disease.' }) },
   ]},
-  'HCC 138': { icd:'N18.4', priorIcd:'N18.3 coded PY2025', items:[
+  'HCC 138': { icd:'N18.4', priorIcd:'N18.3 coded PY2024', items:[
     { src:'Lab', make:s => ({ what:'eGFR (CKD-EPI)', val:(16 + s%13) + ' mL/min/1.73m²', note:'Sustained <30 across 3 draws ≥90 days apart — Stage 4 threshold.' }) },
     { src:'Lab', make:s => ({ what:'Serum creatinine', val:(2.4 + (s%14)/10).toFixed(1) + ' mg/dL', note:'Consistent with the eGFR trajectory; nephrology referral on file.' }) },
   ]},
@@ -37,16 +37,16 @@ const HS_EVIDENCE = {
     { src:'Vitals', make:s => ({ what:'BMI', val:(40.2 + (s%88)/10).toFixed(1), note:'Recorded at office visit; requires both E66.01 and the Z68 BMI code to risk-adjust.' }) },
     { src:'Vitals', make:s => ({ what:'Weight trend', val:'+' + (8 + s%22) + ' lb over 12 mo', note:'Documents ongoing obesity rather than a single reading.' }) },
   ]},
-  'HCC 96': { icd:'I48.0 / I48.2', priorIcd:'I48.91 coded PY2024', items:[
+  'HCC 96': { icd:'I48.0 / I48.2', priorIcd:'I48.91 coded PY2023', items:[
     { src:'EKG', make:s => ({ what:'12-lead EKG', val:'Atrial fibrillation, rate ' + (88 + s%54), note:'Cardiology read confirms AFib; no CY claim carries an I48 code.' }) },
     { src:'Rx',  make:s => ({ what:'Anticoagulant', val:(s%2 ? 'Apixaban 5 mg BID' : 'Warfarin, INR monitored'), note:'Chronic anticoagulation implies a persistent arrhythmia diagnosis.' }) },
   ]},
-  'HCC 59': { icd:'F33.1', priorIcd:'F32.9 coded PY2025', items:[
+  'HCC 59': { icd:'F33.1', priorIcd:'F32.9 coded PY2024', items:[
     { src:'Screen', make:s => ({ what:'PHQ-9', val:(15 + s%9) + ' of 27', note:'Moderate-to-severe range documented in BH note.' }) },
     { src:'Rx',     make:s => ({ what:'SSRI', val:'Sertraline 100 mg, ' + (3 + s%4) + ' fills', note:'≥90 days of therapy without a recurrent-episode dx code.' }) },
   ]},
 };
-const HS_FALLBACK = { icd:'—', priorIcd:'Prior-year dx on file', items:[{ src:'Claims', make:s => ({ what:'Prior-year diagnosis', val:'Coded PY2025, absent CY2026', note:'Chronic condition requires annual re-documentation to risk-adjust.' }) }] };
+const HS_FALLBACK = { icd:'—', priorIcd:'Prior-year dx on file', items:[{ src:'Claims', make:s => ({ what:'Prior-year diagnosis', val:'Coded PY2024, absent CY2025', note:'Chronic condition requires annual re-documentation to risk-adjust.' }) }] };
 
 const HS_STATUS = {
   open:      { label:'Open',            bg:'#fef3c7', color:'#92400e' },
@@ -149,7 +149,9 @@ const HccSuspectMembers = ({ c, hcc, T, allSuspects=[] }) => {
                 <div style={{ display:'flex', alignItems:'center', gap:8, minWidth:0 }}>
                   <input type="checkbox" checked={sel.has(m.id)} onClick={e=>e.stopPropagation()} onChange={()=>toggle(m.id)} style={{ width:14, height:14, accentColor:'#7c3aed', cursor:'pointer', flexShrink:0 }} />
                   <div style={{ minWidth:0 }}>
-                    <div style={{ fontSize:12, fontWeight:600, color:T.text, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{m.name}</div>
+                    <div style={{ fontSize:12, fontWeight:600, color:T.text, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>
+                      {window.PatientLink ? <window.PatientLink c={c} m={m} ctx={{ source:'hcc', hcc, otherHccs:m.otherHccs }}>{m.name}</window.PatientLink> : m.name}
+                    </div>
                     <div style={{ fontSize:10, color:T.faint }}>{m.id} · RAF {m.raf}</div>
                   </div>
                 </div>
@@ -227,7 +229,7 @@ const HccSuspectMembers = ({ c, hcc, T, allSuspects=[] }) => {
                       </div>
                     ))}
                     <div style={{ background:'#fffbeb', border:'1px solid #fde68a', borderRadius:7, padding:'9px 12px', fontSize:11, color:'#92400e', lineHeight:1.5 }}>
-                      <b>Why it is a suspect, not a diagnosis:</b> {hcc.basis}. The evidence above is on file, but no CY2026 claim from {m.practice} carries {m.icd} — so the condition does not risk-adjust. Documentation at the next encounter recaptures {hcc.baseRaf.toFixed(3)} RAF (+${m.recapture.toLocaleString()}/yr).
+                      <b>Why it is a suspect, not a diagnosis:</b> {hcc.basis}. The evidence above is on file, but no CY2025 claim from {m.practice} carries {m.icd} — so the condition does not risk-adjust. Documentation at the next encounter recaptures {hcc.baseRaf.toFixed(3)} RAF (+${m.recapture.toLocaleString()}/yr).
                     </div>
                   </div>
                   <div style={{ display:'flex', gap:7, marginTop:11, flexWrap:'wrap' }}>

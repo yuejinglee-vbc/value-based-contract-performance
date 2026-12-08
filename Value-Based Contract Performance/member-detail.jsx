@@ -82,7 +82,7 @@ const MDLikelihood = ({ m, ev, T }) => {
         <div style={{ display:'flex', gap:10, marginBottom:14, flexWrap:'wrap' }}>
           <MDStat T={T} label="Likelihood" value={`${target}%`} sub={`90% CI ${M.ci[0]}–${M.ci[1]}%`} color={target>=80?'#dc2626':target>=60?'#b45309':'#059669'} />
           <MDStat T={T} label="Panel percentile" value={`${M.percentile}${M.ord}`} sub={`Threshold for targeting: ${M.threshold}%`} />
-          <MDStat T={T} label="Model AUC" value={M.auc.toFixed(2)} sub="Q1 2026 holdout" />
+          <MDStat T={T} label="Model AUC" value={M.auc.toFixed(2)} sub="Q1 2025 holdout" />
         </div>
         <div style={{ border:`1px solid ${T.border}`, borderRadius:9, overflow:'hidden' }}>
           <div style={{ display:'grid', gridTemplateColumns:'minmax(150px,1.5fr) minmax(120px,1fr) 110px 52px', columnGap:10, padding:'8px 14px', background:'#fafbfc', borderBottom:`1px solid ${T.border}` }}>
@@ -303,6 +303,7 @@ const MemberDetailDrawer = ({ c, lever, m, T, onClose, onPrev, onNext, onAction 
               </div>
             </div>
             <div style={{ display:'flex', gap:6, alignItems:'center', flexShrink:0 }}>
+              {window.__openPatient && <button type="button" onClick={()=>{ onClose(); window.__openPatient(c, m, { source:'lever', lever }); }} className="btn-base" style={{ background:T.accent, color:'#fff', border:'none', padding:'6px 11px', borderRadius:6, fontSize:12, fontWeight:600 }}>Open patient page →</button>}
               {onPrev && <button onClick={onPrev} className="btn-base" title="Previous member" style={{ background:T.bg, border:`1px solid ${T.border}`, color:T.muted, width:28, height:28, borderRadius:6, fontSize:13 }}>↑</button>}
               {onNext && <button onClick={onNext} className="btn-base" title="Next member" style={{ background:T.bg, border:`1px solid ${T.border}`, color:T.muted, width:28, height:28, borderRadius:6, fontSize:13 }}>↓</button>}
               <button onClick={onClose} className="btn-base" style={{ background:T.bg, border:`1px solid ${T.border}`, color:T.muted, width:28, height:28, borderRadius:6, fontSize:14 }}>✕</button>
@@ -331,7 +332,7 @@ const MemberDetailDrawer = ({ c, lever, m, T, onClose, onPrev, onNext, onAction 
           <button onClick={()=>onAction && onAction('assign', m)} className="btn-base" style={{ background:T.accent, color:'#fff', border:'none', padding:'8px 14px', borderRadius:7, fontSize:12, fontWeight:600 }}>{m.careMgr ? 'Reassign care manager' : 'Assign care manager'}</button>
           <button onClick={()=>onAction && onAction('campaign', m)} className="btn-base" style={{ background:T.cardBg, border:`1px solid ${T.border}`, color:T.text, padding:'8px 14px', borderRadius:7, fontSize:12, fontWeight:600 }}>Enroll in campaign</button>
           <button onClick={()=>onAction && onAction('export', m)} className="btn-base" style={{ background:T.cardBg, border:`1px solid ${T.border}`, color:T.text, padding:'8px 14px', borderRadius:7, fontSize:12, fontWeight:600 }}>Export evidence packet</button>
-          <div style={{ marginLeft:'auto', fontSize:10.5, color:T.faint }}>Claims paid through Jul 31, 2026 · scores refreshed Aug 3</div>
+          <div style={{ marginLeft:'auto', fontSize:10.5, color:T.faint }}>Claims paid through Apr 30, 2025 · scores refreshed May 5</div>
         </div>
       </div>
     </div>

@@ -439,7 +439,9 @@ function MemberListModal({ measure, open, onClose }) {
                 <div style={{ fontSize: 11, fontFamily: 'ui-monospace, monospace', color: T.muted }}>{mb.id}</div>
                 <div style={{ fontSize: 12.5, fontWeight: 600, color: T.text, display: 'flex', alignItems: 'center', gap: 6 }}>
                   {mb.riskFlag && <span style={{ width: 6, height: 6, background: T.danger, borderRadius: 999 }}></span>}
-                  {mb.name}
+                  {window.PatientLink && window.__openPatient
+                    ? <window.PatientLink c={null} m={mb} ctx={{ source: 'quality', measure: m, qualityRow: mb }}>{mb.name}</window.PatientLink>
+                    : mb.name}
                 </div>
                 <div style={{ fontSize: 12, color: T.muted }}>{mb.age}</div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: valColor }}>{mb.latestLabel}</div>
